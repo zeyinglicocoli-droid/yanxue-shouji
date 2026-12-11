@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>稻花香里 · 农耕研学手记</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { text-align: center; color: #2c5530; }
+        .intro { text-align: center; color: #666; margin-bottom: 30px; }
+        .question { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .question h3 { margin-top: 0; color: #333; }
+        .question label { display: block; margin: 10px 0; cursor: pointer; }
+        .question input[type="radio"], .question input[type="checkbox"] { margin-right: 8px; }
+        .question textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; }
+        button { background: #2c5530; color: white; border: none; padding: 12px 30px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #1e3d22; }
+        #result { margin-top: 20px; padding: 20px; background: #e8f5e9; border-radius: 8px; display: none; }
+    </style>
+</head>
+<body>
+    <h1>稻花香里 · 农耕研学手记</h1>
+    <p class="intro">欢迎来到农耕研学互动问卷，请分享你的研学体验！</p>
+    <form id="survey">
+        <div class="question">
+            <h3>1. 你参加过农耕研学活动吗？</h3>
+            <label><input type="radio" name="q1" value="yes"> 参加过</label>
+            <label><input type="radio" name="q1" value="no"> 没有</label>
+        </div>
+        <div class="question">
+            <h3>2. 你最喜欢的农耕体验是？（可多选）</h3>
+            <label><input type="checkbox" name="q2" value="planting"> 播种插秧</label>
+            <label><input type="checkbox" name="q2" value="harvesting"> 收割采摘</label>
+            <label><input type="checkbox" name="q2" value="feeding"> 喂养动物</label>
+            <label><input type="checkbox" name="q2" value="cooking"> 农家烹饪</label>
+        </div>
+        <div class="question">
+            <h3>3. 你对农耕文化的了解程度？</h3>
+            <label><input type="radio" name="q3" value="high"> 非常了解</label>
+            <label><input type="radio" name="q3" value="medium"> 一般了解</label>
+            <label><input type="radio" name="q3" value="low"> 不太了解</label>
+        </div>
+        <div class="question">
+            <h3>4. 请分享你的研学感受：</h3>
+            <textarea rows="4" placeholder="写下你的故事..."></textarea>
+        </div>
+        <div style="text-align: center;">
+            <button type="submit">提交问卷</button>
+        </div>
+    </form>
+    <div id="result"></div>
+    <script>
+        document.getElementById('survey').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            result.innerHTML = '<h3>感谢你的分享！</h3><p>你的研学手记已记录，期待下次农耕之旅！</p>';
+        });
+    </script>
+</body>
+</html>
